@@ -55,6 +55,8 @@ export interface KlangkreisDeviceBoxFields {
     readonly breath: Float32Field<PointerTypes>
     /** Seconds of one breath (4 to 60) */
     readonly breathTime: Float32Field<PointerTypes>
+    /** root: any Hz, default 0 */
+    readonly root: Float32Field<PointerTypes>
     /** How strongly Large is rubbed all the time (0.0 to 1.0) */
     readonly singLarge: Float32Field<PointerTypes>
     /** How strongly Medium is rubbed all the time (0.0 to 1.0) */
