@@ -1,14 +1,10 @@
 // @generated from the schema.json of opendaw.klangkreis 1.0.0, do not edit.
 import type {Option} from "@opendaw/lib-std"
-import type {ArrayField, Field, Float32Field, InstrumentDeviceSchemaBox, Int32Field, PointerTypes, SchemaObjectField} from "@opendaw/lib-box"
+import type {Field, Float32Field, InstrumentDeviceSchemaBox, PointerTypes} from "@opendaw/lib-box"
 
 export interface KlangkreisDeviceBoxFields {
     /** Volume in dB (-36 to 6) */
     readonly volume: Float32Field<PointerTypes>
-    /** Active sequence (0 to 15) */
-    readonly patternIndex: Int32Field<PointerTypes>
-    /** Length of a step: 0 = 1/16, 1 = 1/8, 2 = 1/4, 3 = 1/2 */
-    readonly pace: Int32Field<PointerTypes>
     /** Transposes everything in semitones (-12 to 12) */
     readonly pitch: Float32Field<PointerTypes>
     /** How fast the tones beat (0.0 to 1.0) */
@@ -19,8 +15,8 @@ export interface KlangkreisDeviceBoxFields {
     readonly mallet: Float32Field<PointerTypes>
     /** Level of the room (0.0 to 1.0) */
     readonly reverb: Float32Field<PointerTypes>
-    /** How loosely the sequence plays (0.0 to 1.0) */
-    readonly human: Float32Field<PointerTypes>
+    /** How strongly a strike travels over the water to the others (0.0 to 1.0) */
+    readonly waves: Float32Field<PointerTypes>
     /** Tuning of Large in semitones (-12 to 12) */
     readonly tuneLarge: Float32Field<PointerTypes>
     /** Tuning of Medium in semitones (-12 to 12) */
@@ -53,22 +49,32 @@ export interface KlangkreisDeviceBoxFields {
     readonly levelGong: Float32Field<PointerTypes>
     /** Level of Cymbals (0.0 to 1.0) */
     readonly levelCymbals: Float32Field<PointerTypes>
-    /** 16 sequences of steps */
-    readonly patterns: ArrayField<KlangkreisDeviceBoxUndefined>
+    /** How slowly a rubbed voice grows (0.0 to 1.0) */
+    readonly swell: Float32Field<PointerTypes>
+    /** How deep the singing voices rise and fall by themselves (0.0 to 1.0) */
+    readonly breath: Float32Field<PointerTypes>
+    /** Seconds of one breath (4 to 60) */
+    readonly breathTime: Float32Field<PointerTypes>
+    /** How strongly Large is rubbed all the time (0.0 to 1.0) */
+    readonly singLarge: Float32Field<PointerTypes>
+    /** How strongly Medium is rubbed all the time (0.0 to 1.0) */
+    readonly singMedium: Float32Field<PointerTypes>
+    /** How strongly Small A is rubbed all the time (0.0 to 1.0) */
+    readonly singSmallA: Float32Field<PointerTypes>
+    /** How strongly Small B is rubbed all the time (0.0 to 1.0) */
+    readonly singSmallB: Float32Field<PointerTypes>
+    /** How strongly Small C is rubbed all the time (0.0 to 1.0) */
+    readonly singSmallC: Float32Field<PointerTypes>
+    /** How strongly Small D is rubbed all the time (0.0 to 1.0) */
+    readonly singSmallD: Float32Field<PointerTypes>
+    /** How strongly Gong is rubbed all the time (0.0 to 1.0) */
+    readonly singGong: Float32Field<PointerTypes>
+    /** How strongly Cymbals is rubbed all the time (0.0 to 1.0) */
+    readonly singCymbals: Float32Field<PointerTypes>
 }
 
-/** Singing bowls, a gong and small cymbals to strike and to rub, with a sequence */
+/** Singing bowls, a gong and small cymbals to strike and to rub, for long tones that swell and breathe */
 export interface KlangkreisDeviceBox extends InstrumentDeviceSchemaBox {
     field<K extends keyof KlangkreisDeviceBoxFields>(name: K): Option<KlangkreisDeviceBoxFields[K]>
-    field(name: string): Option<Field>
-}
-
-export interface KlangkreisDeviceBoxUndefinedFields {
-    /** steps */
-    readonly steps: ArrayField<Int32Field<PointerTypes>>
-}
-
-export interface KlangkreisDeviceBoxUndefined extends SchemaObjectField {
-    field<K extends keyof KlangkreisDeviceBoxUndefinedFields>(name: K): Option<KlangkreisDeviceBoxUndefinedFields[K]>
     field(name: string): Option<Field>
 }
