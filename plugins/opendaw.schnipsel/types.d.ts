@@ -25,7 +25,7 @@ export interface SchnipselDeviceBoxFields {
     readonly patterns: ArrayField<SchnipselDeviceBoxUndefined>
     /** The own sample of part 1 (null = none) */
     readonly part1File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part1Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part1Start: Float32Field<PointerTypes>
@@ -61,7 +61,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part1Mute: BooleanField<PointerTypes>
     /** The own sample of part 2 (null = none) */
     readonly part2File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part2Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part2Start: Float32Field<PointerTypes>
@@ -97,7 +97,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part2Mute: BooleanField<PointerTypes>
     /** The own sample of part 3 (null = none) */
     readonly part3File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part3Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part3Start: Float32Field<PointerTypes>
@@ -133,7 +133,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part3Mute: BooleanField<PointerTypes>
     /** The own sample of part 4 (null = none) */
     readonly part4File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part4Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part4Start: Float32Field<PointerTypes>
@@ -169,7 +169,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part4Mute: BooleanField<PointerTypes>
     /** The own sample of part 5 (null = none) */
     readonly part5File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part5Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part5Start: Float32Field<PointerTypes>
@@ -205,7 +205,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part5Mute: BooleanField<PointerTypes>
     /** The own sample of part 6 (null = none) */
     readonly part6File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part6Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part6Start: Float32Field<PointerTypes>
@@ -241,7 +241,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part6Mute: BooleanField<PointerTypes>
     /** The own sample of part 7 (null = none) */
     readonly part7File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part7Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part7Start: Float32Field<PointerTypes>
@@ -277,7 +277,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part7Mute: BooleanField<PointerTypes>
     /** The own sample of part 8 (null = none) */
     readonly part8File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part8Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part8Start: Float32Field<PointerTypes>
@@ -313,7 +313,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part8Mute: BooleanField<PointerTypes>
     /** The own sample of part 9 (null = none) */
     readonly part9File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part9Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part9Start: Float32Field<PointerTypes>
@@ -349,7 +349,7 @@ export interface SchnipselDeviceBoxFields {
     readonly part9Mute: BooleanField<PointerTypes>
     /** The own sample of part 10 (null = none) */
     readonly part10File: PointerField<PointerTypes>
-    /** The own sample (0) or one of the built in sounds (1 to 20) */
+    /** The own sample (0) or one of the built in sounds (1 to 150), ten of a kind */
     readonly part10Sample: Int32Field<PointerTypes>
     /** Where the sample starts (0.0 to 0.9) */
     readonly part10Start: Float32Field<PointerTypes>
@@ -400,6 +400,8 @@ export interface SchnipselDeviceBoxUndefinedFields {
     readonly motion: ArrayField<Int32Field<PointerTypes>>
     /** sound */
     readonly sound: ArrayField<Int32Field<PointerTypes>>
+    /** sources */
+    readonly sources: ArrayField<Int32Field<PointerTypes>>
 }
 
 export interface SchnipselDeviceBoxUndefined extends SchemaObjectField {
