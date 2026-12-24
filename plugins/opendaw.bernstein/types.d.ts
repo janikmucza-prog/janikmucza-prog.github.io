@@ -51,6 +51,10 @@ export interface BernsteinDeviceBoxFields {
     readonly sync: BooleanField<PointerTypes>
     /** How far the filter envelope raises oscillator B, up to three octaves (0.0 to 1.0) */
     readonly sweep: Float32Field<PointerTypes>
+    /** How far oscillator A bends the pitch of B and C (0.0 to 1.0) */
+    readonly cross: Float32Field<PointerTypes>
+    /** Level of oscillator A times B (0.0 to 1.0) */
+    readonly ring: Float32Field<PointerTypes>
     /** Cutoff of the high pass in Hz (10 to 2000) */
     readonly highPass: Float32Field<PointerTypes>
     /** Cutoff of the filter in Hz (20 to 20000) */
@@ -67,6 +71,8 @@ export interface BernsteinDeviceBoxFields {
     readonly filterKeys: Float32Field<PointerTypes>
     /** How much the velocity opens the filter (0.0 to 1.0) */
     readonly filterVelocity: Float32Field<PointerTypes>
+    /** How much of the filter's output goes in again (0.0 to 1.0) */
+    readonly feedback: Float32Field<PointerTypes>
     /** Amp Attack */
     readonly attack: Float32Field<PointerTypes>
     /** Amp Decay */
@@ -103,6 +109,8 @@ export interface BernsteinDeviceBoxFields {
     readonly lfoBFilter: Float32Field<PointerTypes>
     /** Tremolo (0.0 to 1.0) */
     readonly lfoBVolume: Float32Field<PointerTypes>
+    /** 0 as its rate says, 1 to 7: one turn in four bars, two bars, a bar, 1/2, 1/4, 1/8, 1/16 */
+    readonly lfoBSync: Int32Field<PointerTypes>
     /** Amount of the ensemble (0.0 to 1.0) */
     readonly chorus: Float32Field<PointerTypes>
     /** Chorus Rate */
@@ -117,6 +125,18 @@ export interface BernsteinDeviceBoxFields {
     readonly hall: Float32Field<PointerTypes>
     /** Hall Size */
     readonly hallSize: Float32Field<PointerTypes>
+    /** Amount of the phaser (0.0 to 1.0) */
+    readonly phaser: Float32Field<PointerTypes>
+    /** Speed of the phaser in Hz (0.02 to 8) */
+    readonly phaserRate: Float32Field<PointerTypes>
+    /** 0 off, 1 up, 2 down, 3 up and down, 4 random, 5 as played */
+    readonly arpeggio: Int32Field<PointerTypes>
+    /** 0 to 7: 1/16, 1/8 triplet, 1/8, 1/4 triplet, dotted 1/8, 1/4, dotted 1/4, 1/2 */
+    readonly arpeggioTime: Int32Field<PointerTypes>
+    /** How many octaves it climbs (1 to 4) */
+    readonly arpeggioOctaves: Int32Field<PointerTypes>
+    /** How long its notes last (0.0 to 1.0) */
+    readonly arpeggioLength: Float32Field<PointerTypes>
 }
 
 /** A warm polyphonic synthesizer with three kinds of oscillators, four kinds of filters, analog drift, ensemble, echo and hall */
