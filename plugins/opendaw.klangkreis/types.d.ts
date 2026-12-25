@@ -73,9 +73,45 @@ export interface KlangkreisDeviceBoxFields {
     readonly singGong: Float32Field<PointerTypes>
     /** How strongly Cymbals is rubbed all the time (0.0 to 1.0) */
     readonly singCymbals: Float32Field<PointerTypes>
+    /** Tuning of Monochord in semitones (-12 to 12) */
+    readonly tuneMonochord: Float32Field<PointerTypes>
+    /** Tuning of Crystal in semitones (-12 to 12) */
+    readonly tuneCrystal: Float32Field<PointerTypes>
+    /** Tuning of Rain in semitones (-12 to 12) */
+    readonly tuneRain: Float32Field<PointerTypes>
+    /** Tuning of Ocean in semitones (-12 to 12) */
+    readonly tuneOcean: Float32Field<PointerTypes>
+    /** Tuning of Chimes in semitones (-12 to 12) */
+    readonly tuneChimes: Float32Field<PointerTypes>
+    /** Tuning of Drum in semitones (-12 to 12) */
+    readonly tuneDrum: Float32Field<PointerTypes>
+    /** Level of Monochord (0.0 to 1.0) */
+    readonly levelMonochord: Float32Field<PointerTypes>
+    /** Level of Crystal (0.0 to 1.0) */
+    readonly levelCrystal: Float32Field<PointerTypes>
+    /** Level of Rain (0.0 to 1.0) */
+    readonly levelRain: Float32Field<PointerTypes>
+    /** Level of Ocean (0.0 to 1.0) */
+    readonly levelOcean: Float32Field<PointerTypes>
+    /** Level of Chimes (0.0 to 1.0) */
+    readonly levelChimes: Float32Field<PointerTypes>
+    /** Level of Drum (0.0 to 1.0) */
+    readonly levelDrum: Float32Field<PointerTypes>
+    /** How strongly Monochord is rubbed all the time (0.0 to 1.0) */
+    readonly singMonochord: Float32Field<PointerTypes>
+    /** How strongly Crystal is rubbed all the time (0.0 to 1.0) */
+    readonly singCrystal: Float32Field<PointerTypes>
+    /** How strongly Rain is rubbed all the time (0.0 to 1.0) */
+    readonly singRain: Float32Field<PointerTypes>
+    /** How strongly Ocean is rubbed all the time (0.0 to 1.0) */
+    readonly singOcean: Float32Field<PointerTypes>
+    /** How strongly Chimes is rubbed all the time (0.0 to 1.0) */
+    readonly singChimes: Float32Field<PointerTypes>
+    /** How strongly Drum is rubbed all the time (0.0 to 1.0) */
+    readonly singDrum: Float32Field<PointerTypes>
 }
 
-/** Singing bowls, a gong and small cymbals to strike and to rub, for long tones that swell and breathe */
+/** Singing bowls, a gong, a monochord, a rain stick and more to strike and to rub, for long tones that swell and breathe */
 export interface KlangkreisDeviceBox extends InstrumentDeviceSchemaBox {
     field<K extends keyof KlangkreisDeviceBoxFields>(name: K): Option<KlangkreisDeviceBoxFields[K]>
     field(name: string): Option<Field>
