@@ -27,6 +27,10 @@ export interface ObertongesangDeviceBoxFields {
     readonly throat: Float32Field<PointerTypes>
     /** How much breath is heard */
     readonly air: Float32Field<PointerTypes>
+    /** From a relaxed voice to a tight, buzzing throat */
+    readonly press: Float32Field<PointerTypes>
+    /** The tongue makes the overtone hop */
+    readonly trill: Float32Field<PointerTypes>
     /** How slowly the tone grows */
     readonly swell: Float32Field<PointerTypes>
     /** How slowly the tone fades */
